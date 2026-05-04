@@ -55,21 +55,15 @@ if [[ -n "${CF_API_TOKEN:-}" && -n "${CF_ACCOUNT_ID:-}" && -n "${CF_TUNNEL_ID:-}
   fi
   INGRESS="${INGRESS}"',{"service":"http_status:404"}]'
 
-  CF_RESPONSE=$(curl -fsSL -X PUT \
+  curl -fsSL -X PUT \
     "https://api.cloudflare.com/client/v4/accounts/${CF_ACCOUNT_ID}/cfd_tunnel/${CF_TUNNEL_ID}/configurations" \
     -H "Authorization: Bearer ${CF_API_TOKEN}" \
     -H "Content-Type: application/json" \
-    -d '{"config":{"ingress":'"${INGRESS}"'}}')
+    -d '{"config":{"ingress":'"${INGRESS}"'}}' > /dev/null
 
-  if echo "${CF_RESPONSE}" | grep -q '"success":true'; then
-    echo "    Ghost : https://${GHOST_DOMAIN}"
-    echo "    Admin : https://${GHOST_DOMAIN}/ghost"
-    [[ -n "${SSH_DOMAIN:-}" ]] && echo "    SSH   : cloudflared access ssh --hostname ${SSH_DOMAIN}"
-  else
-    echo "    Warning: Cloudflare API call failed. Configure hostnames manually in the dashboard."
-    echo "    ${CF_RESPONSE}"
-    exit 1
-  fi
+  echo "    Ghost : https://${GHOST_DOMAIN}"
+  echo "    Admin : https://${GHOST_DOMAIN}/ghost"
+  [[ -n "${SSH_DOMAIN:-}" ]] && echo "    SSH   : cloudflared access ssh --hostname ${SSH_DOMAIN}"
 else
   echo ""
   echo "==> Next steps:"
