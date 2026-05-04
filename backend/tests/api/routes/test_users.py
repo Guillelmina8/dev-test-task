@@ -12,11 +12,6 @@ from tests.utils.user import create_random_user
 from tests.utils.utils import random_email, random_lower_string
 
 
-# ---------------------------------------------------------------------------
-# RBAC tests
-# ---------------------------------------------------------------------------
-
-
 def test_manager_can_list_users(
     client: TestClient, manager_token_headers: dict[str, str]
 ) -> None:
